@@ -7,7 +7,7 @@ demosrc = $(wildcard $(demosrcdir)/3dgfx/*.c) $(demosrcdir)/glut/miniglut.c \
 		  $(demosrcdir)/ts_text.c $(demosrcdir)/image.c
 src = $(wildcard src/*.c) $(wildcard src/imtk/*.c) $(wildcard src/dtx/*.c) $(demosrc)
 asmsrc = src/data.s
-obj = $(src:.c=.o) $(asmsrc:.s=.o)
+obj = $(src:.c=.o) $(asmsrc:.s=.o) $(demosrcdir)/util_s.o
 dep = $(src:.c=.d)
 bin = 3dview
 
@@ -30,10 +30,13 @@ ifeq ($(cpu), x86_64)
 	ASFLAGS = --32
 endif
 
+asmfmt = elf
+
 sys ?= $(shell uname -s | sed 's/MINGW.*/mingw/')
 ifeq ($(sys), mingw)
 	libgl = -lopengl32 -lglu32 -lwinmm -lgdi32
 	bin = 3dview.exe
+	asmfmt = coff
 else
 	libgl = -lGL -lGLU -lX11
 endif
@@ -44,6 +47,9 @@ $(bin): $(obj) imago goat3d
 -include $(dep)
 
 src/data.o: src/data.s font.glyphmap
+
+$(demosrcdir)/util_s.o: $(demosrcdir)/util_s.asm
+	nasm -f $(asmfmt) -o $@ $<
 
 %.w32.o: %.c
 	$(CC) -o $@ $(CFLAGS) -c $<

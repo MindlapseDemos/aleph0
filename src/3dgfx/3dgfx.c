@@ -172,7 +172,7 @@ void g3d_framebuffer(int width, int height, void *pixels, int scanlen)
 	pfill_fb.pixels = pixels;
 	pfill_fb.width = width;
 	pfill_fb.height = height;
-	pfill_fb.scanlen = scanlen;
+	pfill_fb.scanlen = scanlen ? scanlen : width;
 
 	g3d_viewport(0, 0, width, height);
 }

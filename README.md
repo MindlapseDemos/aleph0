@@ -3,6 +3,8 @@ Aleph Null by Mindlapse & Desire
 Aleph Null is a DOS demo for Pentium PCs. It won 2nd place in the Assembly 2025
 oldskool demo competition.
 
+The Atari Falcon and FireBee port was done by Miro Kropacek (MiKRO).
+
 Quick Links
 -----------
  - Demozoo: https://demozoo.org/productions/375933/
@@ -27,13 +29,14 @@ Source structure
  - src/scr/      demo screens (parts) and effects support code
  - src/dos/      DOS platform code
  - src/glut/     GLUT platform code (windows/UNIX version)
- - src/sdl/      SDL 1.x platform code (windows/UNIX version)
+ - src/sdl/      SDL 1.x platform code (windows/UNIX and Atari versions)
  - libs/cgmath/  math library, header-file only
  - libs/imago/   image loading library (includes libpng, zlib, libjpeg)
  - libs/anim/    keyframe animation library
  - libs/goat3d   custom 3D scene file format library
  - libs/assfile  asset loading library for reading directly from within archives
  - libs/mikmod   sound system/module player used for all platforms except DOS
+                 and Atari
 
 All included libraries except mikmod, and the imago dependencies (libpng, zlib,
 libjpeg), are our own. Canonical project links for the libraries:
@@ -190,6 +193,22 @@ After building the apk, if you have the device connected to the build host, you
 can run `make -f Makefile.and install` to install the apk to the device, `make
 -f Makefile.and run` to start it, `make -f Makefile.and stop` to kill it, and
 `make -f Makefile.and logcat` to monitor the demo log output.
+
+Building the Atari Falcon and FireBee version
+---------------------------------------------
+The Atari version uses SDL 1.2 for video and input, and libxmp-lite for music.
+It is built with an `m68k-atari-mintelf` GCC cross-compiler, which needs
+`-mfastcall` builds of SDL 1.2 and libxmp-lite in its sysroot. `sdl-config` is
+taken from `<sysroot>/usr/bin/m68020-60/mfastcall/` (or
+`<sysroot>/usr/bin/m5475/mfastcall/` for ColdFire).
+
+Run `make -f Makefile.ata` to build `demo.gtp` for 68020-68060 CPUs (tuned for
+the 68060), or `make -f Makefile.ata CPU=cf` to build `demo_cf.gtp` for the
+ColdFire (FireBee). The included libraries are built automatically.
+
+Copy the executable, `demo.seq` and the `data` directory to the Atari. The demo
+runs fullscreen with triple buffering by default; pass `-win` to run it in a
+window, or `-novsync` to disable vsync.
 
 Datafiles
 ---------

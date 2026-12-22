@@ -14,15 +14,15 @@ bin = 3dview
 incdir = -Isrc/imtk -Isrc/dtx -I$(demosrcdir) -I$(demosrcdir)/3dgfx \
 		 -I$(demosrcdir)/glut -I$(libs_dir) -I$(libs_dir)/goat3d/include \
 		 -I$(libs_dir)/imago/src
-libdir = -L$(libs_dir)/goat3d -L$(libs_dir)/imago
+libdir = -L$(libs_dir)/goat3d -L$(libs_dir)/imago -L$(libs_dir)/assfile
 
 warn = -pedantic -Wall
 dbg = -g
 def = -DNO_FREETYPE
 
 CFLAGS = $(arch) $(warn) $(dbg) $(def) $(incdir) -MMD
-LDFLAGS = $(arch) -no-pie -Wl,-rpath,. $(libdir) $(libgl) -lgoat3d -lzlibstatic -lassimp \
-		  -limago -lm
+LDFLAGS = $(arch) -no-pie -Wl,-rpath,. $(libdir) $(libgl) -lgoat3d -lz -lassimp \
+		  -limago -lassfile -lm
 
 cpu ?= $(shell uname -m | sed 's/i.86/i386/')
 ifeq ($(cpu), x86_64)

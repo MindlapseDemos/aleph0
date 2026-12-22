@@ -8,7 +8,9 @@
 #define ITEM_HEIGHT		18
 #define PAD				3
 
-static int list_radio(int id, const char *list, int sel, int x, int y, void (*draw)());
+typedef void (*draw_func_type)(int, const char*, int, int, int, int, int, int);
+
+static int list_radio(int id, const char *list, int sel, int x, int y, draw_func_type draw);
 static void draw_listbox(int id, const char *list, int sel, int x, int y, int width, int nitems, int over);
 static void draw_radio(int id, const char *list, int sel, int x, int y, int width, int nitems, int over);
 
@@ -22,7 +24,7 @@ int imtk_radiogroup(int id, const char *list, int sel, int x, int y)
 	return list_radio(id, list, sel, x, y, draw_radio);
 }
 
-static int list_radio(int id, const char *list, int sel, int x, int y, void (*draw)())
+static int list_radio(int id, const char *list, int sel, int x, int y, draw_func_type draw)
 {
 	int i, max_width, nitems, over;
 	const char *ptr;

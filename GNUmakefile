@@ -23,7 +23,7 @@ else
 	dbg = -g
 endif
 
-CFLAGS = $(arch) $(warn) -MMD $(opt) $(def) -fno-pie -fno-strict-aliasing $(dbg) $(inc)
+CFLAGS = $(arch) -std=gnu89 $(warn) -MMD $(opt) $(def) -fno-pie -fno-strict-aliasing $(dbg) $(inc)
 LDFLAGS = $(arch) -static-libgcc -no-pie -Llibs/imago -Llibs/anim -Llibs/mikmod \
 		  -Llibs/goat3d -Llibs/assfile -limago -lanim -lassfile -lmikmod -lgoat3d \
 		  $(sndlib_$(sys)) -lm

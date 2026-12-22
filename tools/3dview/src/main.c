@@ -12,7 +12,8 @@
 #include "ass2goat.h"
 #include "imtk.h"
 #include "drawtext.h"
-#include "cthreads.h"
+/*#include "cthreads.h"*/
+#include <threads.h>
 
 #ifndef GL_UNSIGNED_SHORT_5_6_5
 #define GL_UNSIGNED_SHORT_5_6_5	0x8363
@@ -431,7 +432,7 @@ static void reshape(int x, int y)
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, fb_width, fb_height, 0, GL_RGB,
 			GL_UNSIGNED_BYTE, 0);
 
-	g3d_framebuffer(fb_width, fb_height, fb_pixels);
+	g3d_framebuffer(fb_width, fb_height, fb_pixels, 0);
 
 	upd_clipdist();
 }
